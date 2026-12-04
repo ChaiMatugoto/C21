@@ -1,0 +1,32 @@
+<!--views/index.ejs-->
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>My Blog</title>
+    <link rel="stylesheet" href="/stylesheets/style.css" />
+  </head>
+  <body>
+    <h1>My Blog</h1>
+     <form action="/serch" method="POST">
+        <label>キーワード検索：<input type="text" name="serchwold" required /></label><br />
+        <button type="submit">検索</button>
+     </form>
+    <div>
+        <h2>新しいブログを追加</h2>
+        <form action="/create" method="POST">
+          <label>タイトル：<input type="text" name="title" required /></label><br />
+          <label>投稿日：<input type="text" name="day" required /></label><br />
+          <label>内容：<input type="text" name="text" required /></label><br />
+          <button type="submit">追加</button>
+        </form>
+    </div>
+
+    <% for(let i = 0; i < blog.length; i++) { %>
+    <div class="card">
+      <h3><%= blog[i].title %></h3>
+      <p>投稿日：<%= blog[i].day %></p>
+      <p><%= blog[i].text %></p>
+    </div>
+    <% } %>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+<!--views/index.ejs-->
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>My Blog</title>
+    <link rel="stylesheet" href="/stylesheets/style.css" />
+  </head>
+  <body>
+    <h1>キーワード検索結果「<%= keyword %>」</h1>
+    
+    <% for(let i = 0; i < blog.length; i++) { %>
+    <div class="card">
+      <h3><%= blog[i].title %></h3>
+      <p>投稿日：<%= blog[i].day %></p>
+      <p><%= blog[i].text %></p>
+    </div>
+    <% } %>
+
+
+    <form action="/" method="GET">
+      <button type="submit">戻る</button>
+    </form>
+
+  </body>
+</html>
